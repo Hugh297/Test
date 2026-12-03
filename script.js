@@ -12,57 +12,36 @@ const happinessDisplay = document.getElementById("happiness");
 
 // UPDATE THE GAME DISPLAY
 function updatePet() {
-
-    // Check if the hunger between 0 and 100
-
-    // Check if the happiness between 0 and 100
-
+    hunger = Math.max(0, Math.min(100, hunger));
+    happiness = Math.max(0, Math.min(100, happiness));
     hungerDisplay.textContent = hunger;
     happinessDisplay.textContent = happiness;
 }
 
 // FEED YOUR PET
 function feedPet() {
-
-    // Increase hunger by 10
-
-    // Change the pet's face to:
-    // (ᵔᴥᵔ) or any other appropriate emoji face
-
-    // Display a feeding message
-
-    // Update the game display
+    hunger = hunger + 10;
+    petFace.textContent = "(ᵔᴥᵔ)";
+    petMessage.textContent = "Yum! That was delicious!";
+    updatePet();
 }
 
 
 // PLAY WITH YOUR PET
 function playPet() {
-
-    // Increase hunger by 5
-
-    // Increase happiness by 10
-
-    // Change the pet's face to:
-    // (✧ω✧) or any other appropriate emoji face
-
-    // Display a pet message
-
-    // Update the game display
-
+    hunger = hunger + 5;
+    happiness = happiness + 10;
+    petFace.textContent = "(✧ω✧)";
+    petMessage.textContent = "That was fun! Again!";
+    updatePet();
 }
 
 // GIVE YOUR PET LOVE
 function lovePet() {
-
-    // Increase happiness by 10
-
-    // Change the pet's face to:
-    // (♥ω♥) or any other appropriate emoji face
-
-    // Display a pet message
-
-    // Update the game display
-
+    happiness = happiness + 10;
+    petFace.textContent = "(♥ω♥)";
+    petMessage.textContent = "I Love you too!";
+    updatePet();
 }
 
 // CONNECT BUTTONS TO FUNCTIONS
@@ -73,13 +52,11 @@ document.getElementById("loveBtn").addEventListener("click", lovePet);
 
 // DECREASE FOOD and LOVE OVER TIME
 setInterval(function () {
-
-    // Decreases hunger every second
-
-    // Decrease happiness based on hunger
-
-    // Update the display
-
+    hunger = hunger - 1;
+    if (hunger < 30) {
+        happiness = happiness - 1;
+    }
+    updatePet();
 }, 1000);
 
 // START THE GAME
